@@ -38,11 +38,12 @@ input[type=range]{width:100%;accent-color:#7cf5e6}
 .wv button{position:relative;border:0;background:none;padding:0}
 .hr{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #1d4a5e;padding:10px 0}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mj" viewBox="0 0 60 76"><path d="M6 32C6 12 18 4 30 4C42 4 54 12 54 32C54 37 48 34 42 36C36 38 33 35 30 37C27 35 24 38 18 36C12 34 6 37 6 32Z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" opacity=".7"><path d="M18 37C14 48 22 54 17 68"/><path d="M30 38C29 50 34 58 30 74"/><path d="M42 37C46 48 38 54 43 68"/></g></symbol></defs></svg>
 
+
+<noscript><p style="background:#a00;color:#fff;padding:12px;margin:0">JavaScript está desactivado en este navegador: la app no puede funcionar. Actívalo en la configuración del sitio o abre la página en Chrome.</p></noscript>
 <section id="home" class="s on"><div class="top"><b class="logo">JellyCalm</b><span class="pill"><i></i><span id="cx">Sin conectar</span></span></div>
 <div id="hj" class="ctr" style="margin-top:30px"></div><h1 class="ctr">Relajación guiada por pulso</h1><p class="m ctr">Acompaña la sesión con una medusa que responde al ritmo del paciente.</p>
-<div class="bot"><button class="p" onclick="go('datos')">Nueva sesión</button><button class="g" onclick="hist(1)">Continuar tratamiento</button><button class="t" onclick="hist(0)">Ver historial de pacientes</button></div></section>
+<div class="bot"><button class="p" onclick="go('datos')">Nueva sesión</button><button class="g" onclick="hist(1)">Continuar tratamiento</button><button class="t" onclick="hist(0)">Ver historial de pacientes</button><span class="m ctr" style="font-size:11px">versión 2</span></div></section>
 
 <section id="datos" class="s"><div class="hd"><button class="bk" aria-label="Volver" onclick="go('home')">‹</button><span class="lb">Nueva sesión</span></div>
 <h1>Datos de la sesión</h1><p class="m">Estos datos quedan guardados en este dispositivo.</p>
@@ -82,38 +83,109 @@ input[type=range]{width:100%;accent-color:#7cf5e6}
 <h1 id="h1">Historial de pacientes</h1><div id="hl"></div></section>
 
 <script>
+onerror=m=>{const d=document.createElement('div');d.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#a00;color:#fff;padding:8px;font-size:12px;z-index:9';d.textContent='Error: '+m;document.body.appendChild(d)};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SV='6e400001-b5a3-f393-e0a9-e50e24dcca9e',RXU='6e400002-b5a3-f393-e0a9-e50e24dcca9e',TXU='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
 const M=[{n:'Serena',c:'#4ff08a'},{n:'Atenta',c:'#ffe066'},{n:'Inquieta',c:'#ff9a3c'},{n:'Agitada',c:'#ff5a5f'}];
 const E=['BAJO','MEDIO','MEDIO ALTO','MUY ALTO'];
-const K='stroke="111" stroke-width="2" stroke-linecap="round" fill="none"';
-const FACE=[`<path d="M17 22Q22 18 27 22M33 22Q38 18 43 22" ${K}/><path d="M23 28Q30 34 37 28" ${K}/>`,`<g fill="#111"><circle cx="22" cy="22" r="2.6"/><circle cx="38" cy="22" r="2.6"/></g><path d="M24 29H36" ${K}/>`,`<g fill="#111"><circle cx="22" cy="23" r="2.8"/><circle cx="38" cy="23" r="2.8"/></g><path d="M23 31Q26.5 28 30 31T37 31" ${K}/>`,`<g fill="#111"><circle cx="22" cy="22" r="3.4"/><circle cx="38" cy="22" r="3.4"/><ellipse cx="30" cy="30" rx="4" ry="3.2"/></g>`];
-const J=(i,w,cls='')=>{const c=(M[i]||{c:'#7cf5e6'}).c;return `<svg aria-hidden="true" class="${cls}" viewBox="0 0 60 76" style="width:${w}px;height:${w*1.27}px;color:${c};filter:drop-shadow(0 0 ${w/6}px ${c}99)"><use href="#mj"/>${FACE[i]||''}</svg>`};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]);
+const K='stroke="#111" stroke-width="2" stroke-linecap="round" fill="none"';
+const FACE=[`<path d="M17 22Q22 18 27 22M33 22Q38 18 43 22" ${K}/><path d="M23 28Q30 34 37 28" ${K}/>`,
+`<g fill="#111"><circle cx="22" cy="22" r="2.6"/><circle cx="38" cy="22" r="2.6"/></g><path d="M24 29H36" ${K}/>`,
+`<g fill="#111"><circle cx="22" cy="23" r="2.8"/><circle cx="38" cy="23" r="2.8"/></g><path d="M23 31Q26.5 28 30 31T37 31" ${K}/>`,
+`<g fill="#111"><circle cx="22" cy="22" r="3.4"/><circle cx="38" cy="22" r="3.4"/><ellipse cx="30" cy="30" rx="4" ry="3.2"/></g>`];
+const MJ='<path d="M6 32C6 12 18 4 30 4C42 4 54 12 54 32C54 37 48 34 42 36C36 38 33 35 30 37C27 35 24 38 18 36C12 34 6 37 6 32Z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" opacity=".7"><path d="M18 37C14 48 22 54 17 68"/><path d="M30 38C29 50 34 58 30 74"/><path d="M42 37C46 48 38 54 43 68"/></g>';
+const J=(i,w,cls='')=>{const c=(M[i]||{c:'#7cf5e6'}).c;return `<svg aria-hidden="true" class="${cls}" viewBox="0 0 60 76" style="width:${w}px;height:${w*1.27}px;color:${c};filter:drop-shadow(0 0 ${w/6}px ${c}99)">${MJ}${FACE[i]||''}</svg>`};
+const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 let H=[];try{H=JSON.parse(localStorage.getItem('jc')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('jc',JSON.stringify(H))}catch(e){}};
 let cur=null,rx=null,dev=null,demo=false,timer=null,el=0,paused=false,L={},dur=30,cont=0;
 const R={};
 function go(id){$$('.s').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);R[id]&&R[id]()}
+
 R.home=()=>{$('#hj').innerHTML=J(-1,220,'pulso')};
-R.datos=()=>{const n=[...new Set(H.map(s=>s.pac))];$('#pl').innerHTML=n.map(x=>`<option value="${esc(x)}">`).join('');$('#dur').innerHTML=[15,20,30,45].map(m=>`<button class="chip${m==dur?' on':''}" onclick="dur=${m};R.datos()" aria-pressed="${m==dur}">${m} min</button>`).join('');if(!$('#esp').value&&H.length)$('#esp').value=H[H.length-1].esp};
-R.ini=()=>{$('#bj').innerHTML=J(-1,230,'pulso');$('#im').textContent='';$('#rs').innerHTML=`<span class="sb">Paciente: </span><b>${esc($('#pac').value)}</b><br><span class="sb">Especialista: </span><b>${esc($('#esp').value)}</b><br><span class="sb">Duración: </span><b>${dur} min</b>`};
+R.datos=()=>{const n=[...new Set(H.map(s=>s.pac))];$('#pl').innerHTML=n.map(x=>`<option value="${esc(x)}">`).join('');
+$('#dur').innerHTML=[15,20,30,45].map(m=>`<button class="chip${m==dur?' on':''}" onclick="dur=${m};R.datos()" aria-pressed="${m==dur}">${m} min</button>`).join('');
+if(!$('#esp').value&&H.length)$('#esp').value=H[H.length-1].esp};
+R.ini=()=>{$('#bj').innerHTML=J(-1,230,'pulso');$('#im').textContent='';
+$('#rs').innerHTML=`<span class="sb">Paciente: </span><b>${esc($('#pac').value)}</b><br><span class="sb">Especialista: </span><b>${esc($('#esp').value)}</b><br><span class="sb">Duración: </span><b>${dur} min</b>`};
 function aIniciar(){if(!$('#pac').value.trim()||!$('#esp').value.trim()){alert('Escribe el nombre del paciente y del especialista.');return}go('ini')}
-async function conectarInicio(){if(!navigator.bluetooth){$('#im').textContent='Este navegador no permite Bluetooth. Usa Chrome en Android o el modo demo.';return}try{$('#im').textContent='Buscando JellyCalm…';dev=await navigator.bluetooth.requestDevice({filters:[{services:[SV]}]});dev.addEventListener('gattserverdisconnected',()=>{$('#cx').textContent='Desconectado';rx=null});const s=await(await dev.gatt.connect()).getPrimaryService(SV);rx=await s.getCharacteristic(RXU);const tx=await s.getCharacteristic(TXU);await tx.startNotifications();tx.addEventListener('characteristicvaluechanged',e=>onData(new TextDecoder().decode(e.target.value)));$('#cx').textContent='Dispositivo conectado';begin(false)}catch(e){$('#im').textContent='No se pudo conectar. Intenta de nuevo.'}}
+
+async function conectarInicio(){
+ if(!navigator.bluetooth){$('#im').textContent='Este navegador no permite Bluetooth. Usa Chrome en Android o el modo demo.';return}
+ try{$('#im').textContent='Buscando JellyCalm…';
+  dev=await navigator.bluetooth.requestDevice({filters:[{services:[SV]}]});
+  dev.addEventListener('gattserverdisconnected',()=>{$('#cx').textContent='Desconectado';rx=null});
+  const s=await(await dev.gatt.connect()).getPrimaryService(SV);
+  rx=await s.getCharacteristic(RXU);const tx=await s.getCharacteristic(TXU);
+  await tx.startNotifications();tx.addEventListener('characteristicvaluechanged',e=>onData(new TextDecoder().decode(e.target.value)));
+  $('#cx').textContent='Dispositivo conectado';begin(false)
+ }catch(e){$('#im').textContent='No se pudo conectar. Intenta de nuevo.'}}
 async function send(c){if(rx)try{await rx.writeValueWithoutResponse(new TextEncoder().encode(c))}catch(e){}}
-function begin(d){demo=d;paused=false;el=0;L={};cur={id:Date.now(),pac:$('#pac').value.trim(),esp:$('#esp').value.trim(),fecha:new Date().toLocaleString('es',{dateStyle:'medium',timeStyle:'short'}),dur,rec:[],ev:[],enc:null};if(!d){send('T'+dur);send('V'+$('#sv').value);send('A'+$('#sa').value);send('L'+$('#sl').value);send('R')}$('#pz').textContent='Pausa';clearInterval(timer);timer=setInterval(tick,1000);go('live');draw()}
-function tick(){if(!paused)el++;if(demo&&!paused){const b=Math.max(62,Math.min(138,Math.round(88+44*Math.sin(el/40)+Math.random()*4-2)));onData(`${b},${b<100?0:b<110?1:b<130?2:3},${b<100?b:70},80,70,0`)}$('#tm').textContent=f(el);if(el>=cur.dur*60)fin()}
+
+function begin(d){demo=d;paused=false;el=0;L={};
+ cur={id:Date.now(),pac:$('#pac').value.trim(),esp:$('#esp').value.trim(),fecha:new Date().toLocaleString('es',{dateStyle:'medium',timeStyle:'short'}),dur,rec:[],ev:[],enc:null};
+ if(!d){send('T'+dur);send('V'+$('#sv').value);send('A'+$('#sa').value);send('L'+$('#sl').value);send('R')}
+ $('#pz').textContent='Pausa';clearInterval(timer);timer=setInterval(tick,1000);go('live');draw()}
+function tick(){if(!paused)el++;if(demo&&!paused){const b=Math.max(62,Math.min(138,Math.round(88+44*Math.sin(el/40)+Math.random()*4-2)));
+ onData(`${b},${b<100?0:b<110?1:b<130?2:3},${b<100?b:70},80,70,0`)}
+ $('#tm').textContent=f(el);if(el>=cur.dur*60)fin()}
 function pausa(){paused=!paused;send(paused?'P':'R');$('#pz').textContent=paused?'Reanudar':'Pausa'}
 function nota(){const t=prompt('Nota del especialista');if(t)cur.ev.push({t:el,b:L.b||0,txt:'Nota: '+t,k:'nota'+el})}
 function ev(t,b,txt){const k=txt.slice(0,8);if(cur.ev.some(e=>e.k===k&&t-e.t<30))return;cur.ev.push({t,b,txt,k})}
-function onData(x){const[b,c,g]=x.trim().split(',').map(Number);if(!cur||isNaN(c)||paused)return;const r=cur.rec;L.b=b;L.c=c;if(c<=3&&b>0){const l=r[r.length-1],q=r.find(z=>el-z.t<=20);if(l&&c>=3&&l.c<3)ev(el,b,'Entró en estado MUY ALTO · guía en '+g);else if(q&&b-q.b>=20)ev(el,b,'Salto brusco de pulso (+'+(b-q.b)+' BPM)');r.push({t:el,b,c})}if(c===4&&L.p!==4)ev(el,0,'Pérdida de señal del sensor');L.p=c;draw()}
+function onData(x){const[b,c,g]=x.trim().split(',').map(Number);if(!cur||isNaN(c)||paused)return;
+ const r=cur.rec;L.b=b;L.c=c;
+ if(c<=3&&b>0){const l=r[r.length-1],q=r.find(z=>el-z.t<=20);
+  if(l&&c>=3&&l.c<3)ev(el,b,`Entró en estado MUY ALTO · guía en ${g}`);
+  else if(q&&b-q.b>=20)ev(el,b,`Salto brusco de pulso (+${b-q.b} BPM)`);
+  r.push({t:el,b,c})}
+ if(c===4&&L.p!==4)ev(el,0,'Pérdida de señal del sensor');
+ L.p=c;draw()}
 function nodes(r){const n=[];r.forEach(x=>{const p=n[n.length-1];if(!p||p.c!==x.c)n.push({...x,pc:p?p.c:-1})});return n}
 function tiempos(r){const t=[0,0,0,0];r.forEach((x,i)=>{t[x.c]+=(r[i+1]?r[i+1].t:x.t+1)-x.t});return t}
 function bar(t){return t.map((v,i)=>`<div style="flex:${v||0};background:${M[i].c}"></div>`).join('')}
-function draw(){const c=L.c,ok=c<=3;$('#hero').innerHTML=J(ok?c:-1,150,'pulso');const h=$('#hero svg');h.style.animationDuration=(60/Math.max(L.b||60,40))+'s';$('#mn').textContent=ok?M[c].n:c===5?'Calibrando…':'Esperando señal…';$('#mn').style.color=ok?M[c].c:'#7cf5e6';$('#bp').textContent=ok?` ${L.b} BPM · estado ${E[c]}`:'';$('#bp').className='m ctr';$('#band').innerHTML=bar(tiempos(cur.rec));$('#jr').innerHTML=nodes(cur.rec).map(n=>`<div class="nd">${J(n.c,56)}<div class="card"${n.c==3?' style="border-color:#ff5a5f"':''}><div class="sb">${f(n.t)} · ${n.b} BPM</div><b style="color:${M[n.c].c}">${M[n.c].n}</b><div>${n.pc<0?'Inicio de la sesión':n.c>n.pc?(n.c==3?'Punto crítico: pulso muy alto':'El pulso sube'):'Empieza a bajar'}</div></div></div>`).join('')}
+function draw(){const c=L.c,ok=c<=3;
+ $('#hero').innerHTML=J(ok?c:-1,150,'pulso');const h=$('#hero svg');h.style.animationDuration=(60/Math.max(L.b||60,40))+'s';
+ $('#mn').textContent=ok?M[c].n:c===5?'Calibrando…':'Esperando señal…';$('#mn').style.color=ok?M[c].c:'#7cf5e6';
+ $('#bp').textContent=ok?` ${L.b} BPM · estado ${E[c]}`:'';$('#bp').className='m ctr';
+ $('#band').innerHTML=bar(tiempos(cur.rec));
+ $('#jr').innerHTML=nodes(cur.rec).map(n=>`<div class="nd">${J(n.c,56)}<div class="card"${n.c==3?' style="border-color:#ff5a5f"':''}><div class="sb">${f(n.t)} · ${n.b} BPM</div><b style="color:${M[n.c].c}">${M[n.c].n}</b><div>${n.pc<0?'Inicio de la sesión':n.c>n.pc?(n.c==3?'Punto crítico: pulso muy alto':'El pulso sube'):'Empieza a bajar'}</div></div></div>`).join('')}
 function fin(){clearInterval(timer);send('P');if(!cur.fin){cur.fin=1;H.push(cur);save()}go('diag')}
-R.diag=()=>{const s=cur,r=s.rec;$('#dsub').textContent=`${s.pac} · ${s.esp} · ${s.fecha} · ${f(r.length?r[r.length-1].t:0)} min`;if(!r.length){$('#dv').innerHTML='<div class="card" style="grid-column:1/3">No se registraron lecturas del sensor.</div>';return}const bs=r.map(x=>x.b),avg=Math.round(bs.reduce((a,b)=>a+b,0)/bs.length),mx=Math.max(...bs),mn=Math.min(...bs),tm=r.find(x=>x.b===mx).t;const cd=(l,v,col='')=>`<div class="card"><div class="sb">${l}</div><div class="v" style="color:${col}">${v}</div></div>`;$('#dv').innerHTML=cd('Pulso promedio',avg+' BPM')+cd('Pulso máximo',mx+' BPM','#ff8a8e')+cd('Pulso mínimo',mn+' BPM','#4ff08a')+cd('Puntos críticos',s.ev.length);const T=Math.max(r[r.length-1].t,60),X=t=>6+t/T*330,Y=b=>150-(Math.max(60,Math.min(140,b))-60)*1.75;$('#dc').innerHTML=`<svg role="img" aria-label="Curva de pulso de la sesión" viewBox="0 0 342 168" style="width:100%"><defs><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="150"><stop offset="0" stop-color="#ff5a5f"/><stop offset=".125" stop-color="#ff5a5f"/><stop offset=".13" stop-color="#ff9a3c"/><stop offset=".375" stop-color="#ff9a3c"/><stop offset=".38" stop-color="#ffe066"/><stop offset=".5" stop-color="#ffe066"/><stop offset=".51" stop-color="#4ff08a"/><stop offset="1" stop-color="#4ff08a"/></linearGradient></defs><g stroke="#2c6a80" stroke-dasharray="3 4"><path d="M0 27.5H342M0 62.5H342M0 80H342"/></g><g font-size="10" font-weight="600" fill="#a9cfdc"><text x="2" y="24">130</text><text x="2" y="59">110</text><text x="2" y="77">100</text><text x="6" y="164">00:00</text><text x="290" y="164">${f(T)}</text></g><polyline points="${r.map(x=>X(x.t).toFixed(1)+','+Y(x.b).toFixed(1)).join(' ')}" fill="none" stroke="url(#gl)" stroke-width="3" stroke-linejoin="round"/>${s.ev.filter(e=>e.b).map(e=>`<circle cx="${X(e.t).toFixed(1)}" cy="${Y(e.b).toFixed(1)}" r="5" fill="#ff5a5f" stroke="#fff" stroke-width="1.5"/>`).join('')}</svg>`;const t=tiempos(r);$('#dt').innerHTML=`<div class="bar" style="height:14px">${bar(t)}</div><div class="row m" style="margin-top:10px;font-size:13px">${t.map((v,i)=>`<span style="color:${M[i].c}">${M[i].n} ${Math.round(v/60)} min</span>`).join('')}</div>`;$('#de').innerHTML=s.ev.length?s.ev.map(e=>`<div class="card" style="margin-bottom:10px;border-color:#ff9a3c"><div class="sb">${f(e.t)}${e.b?' · '+e.b+' BPM':''}</div><b>${esc(e.txt)}</b></div>`).join(''):'<p class="m" style="margin:0">Sin puntos críticos.</p>';$('#dl').textContent=`El pulso máximo fue ${mx} BPM a los ${f(tm)}. ${s.ev.length?'Hubo '+s.ev.length+' punto(s) crítico(s). ':''}La sesión terminó en estado ${M[r[r.length-1].c].n}.`;const n=s.enc;$('#den').innerHTML=n?`<h2>Encuesta del paciente</h2><div class="card">${[['Sintió',n.s],['Momento difícil',n.m],['Pensó',n.pen],['Quiso',n.h.join(', ')],['Quería detener',n.d.join(', ')],['Vibración / Sonido / Relajación',`${n.vi} / ${n.so} / ${n.re}`]].map(a=>`<div class="hr"><span class="sb">${a[0]}</span><span style="text-align:right">${esc(a[1]||'—')}</span></div>`).join('')}</div>`:''};
-const chips=(g,a,mu)=>`<div class="row">${a.map(x=>`<button class="chip" data-g="${g}" data-mu="${mu?1:0}" aria-pressed="false" onclick="tg(this)">${esc(x)}</button>`).join('')}</div>`;const nums=(g,a,b)=>`<div class="row" style="flex-wrap:nowrap">${[1,2,3,4,5].map(n=>`<button class="num" data-g="${g}" data-mu="0" aria-pressed="false" onclick="tg(this)">${n}</button>`).join('')}</div><div class="row sp m" style="font-size:12px;margin-top:6px"><span>${a}</span><span>${b}</span></div>`;function tg(b){const on=!b.classList.contains('on');if(b.dataset.mu!=='1')$$(`#ef [data-g="${b.dataset.g}"]`).forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}R.enc=()=>{$('#ef').innerHTML=`<span class="q">¿Cómo te sentiste durante la sesión?</span>${chips('s',['Tranquilo','Atento','Inquieto','Agitado'])}<span class="q">¿En qué momento fue más difícil?</span>${chips('m',[...cur.ev.filter(e=>e.k!=='nota').map(e=>f(e.t)+' · '+e.txt.slice(0,26)),'Ninguno'])}<label for="pen">¿Qué pensaste en ese momento?</label><textarea id="pen" placeholder="Escribe lo que pensabas…"></textarea><span class="q">¿Qué quisiste hacer?</span>${chips('h',['Moverme','Quitarme el dispositivo','Hablar','Cerrar los ojos','Nada'],1)}<span class="q">¿Cómo querías detenerlo?</span>${chips('d',['Pedir una pausa','Apagar el dispositivo','Bajar la vibración','Bajar el sonido','No quería detenerlo'],1)}<span class="q">¿Qué tan cómoda fue la vibración?</span>${nums('vi','Incómoda','Muy cómoda')}<span class="q">¿Qué tan cómodo fue el sonido?</span>${nums('so','Incómodo','Muy cómodo')}<span class="q">¿Qué tan relajado te sentiste al terminar?</span>${nums('re','Nada','Muy relajado')}`;const n=cur.enc;if(n){$('#pen').value=n.pen}};function guardarEnc(){const g=k=>$$(`#ef [data-g="${k}"].on`).map(b=>b.textContent);cur.enc={s:g('s')[0],m:g('m')[0],pen:$('#pen').value.trim(),h:g('h'),d:g('d'),vi:g('vi')[0],so:g('so')[0],re:g('re')[0]};if(!H.includes(cur)){const i=H.findIndex(x=>x.id===cur.id);if(i>=0)H[i]=cur;else H.push(cur)}save();go('diag')}
-function hist(c){cont=c;go('hist')}R.hist=()=>{$('#ht').textContent=cont?'Continuar tratamiento':'Historial';$('#h1').textContent=cont?'Elige al paciente':'Historial de pacientes';$('#hl').innerHTML=H.length?[...H].reverse().map(s=>{const mx=s.rec.length?Math.max(...s.rec.map(x=>x.b)):'—';return `<div class="card" style="margin-bottom:10px"><b>${esc(s.pac)}</b><div class="sb">${esc(s.fecha)} · ${s.dur} min · máx ${mx} BPM${s.enc?' · con encuesta':''}</div><div class="row" style="margin-top:8px"><button class="sm" onclick="ver(${s.id})">Ver diagnóstico</button><button class="sm" onclick="seguir(${s.id})">Continuar</button></div></div>`}).join(''):'<p class="m">Aún no hay sesiones guardadas.</p>'};function ver(id){cur=H.find(s=>s.id===id);go('diag')}function seguir(id){const s=H.find(x=>x.id===id);$('#pac').value=s.pac;$('#esp').value=s.esp;dur=s.dur;go('datos')}function csv(){const s=cur,rows=['segundos,bpm,estado',...s.rec.map(x=>`${x.t},${x.b},${E[x.c]}`),'','segundos,bpm,evento',...s.ev.map(e=>`${e.t},${e.b},"${e.txt.replace(/"/g,'""')}"`)];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv'}));a.download=`jellycalm-${s.pac.replace(/\W+/g,'_')}-${s.id}.csv`;a.click()}R.home();
+
+R.diag=()=>{const s=cur,r=s.rec;$('#dsub').textContent=`${s.pac} · ${s.esp} · ${s.fecha} · ${f(r.length?r[r.length-1].t:0)} min`;
+ if(!r.length){$('#dv').innerHTML='<div class="card" style="grid-column:1/3">No se registraron lecturas del sensor.</div>';return}
+ const bs=r.map(x=>x.b),avg=Math.round(bs.reduce((a,b)=>a+b,0)/bs.length),mx=Math.max(...bs),mn=Math.min(...bs),tm=r.find(x=>x.b===mx).t;
+ const cd=(l,v,col='')=>`<div class="card"><div class="sb">${l}</div><div class="v" style="color:${col}">${v}</div></div>`;
+ $('#dv').innerHTML=cd('Pulso promedio',avg+' BPM')+cd('Pulso máximo',mx+' BPM','#ff8a8e')+cd('Pulso mínimo',mn+' BPM','#4ff08a')+cd('Puntos críticos',s.ev.length);
+ const T=Math.max(r[r.length-1].t,60),X=t=>6+t/T*330,Y=b=>150-(Math.max(60,Math.min(140,b))-60)*1.75;
+ $('#dc').innerHTML=`<svg role="img" aria-label="Curva de pulso de la sesión" viewBox="0 0 342 168" style="width:100%"><defs><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="150"><stop offset="0" stop-color="#ff5a5f"/><stop offset=".125" stop-color="#ff5a5f"/><stop offset=".13" stop-color="#ff9a3c"/><stop offset=".375" stop-color="#ff9a3c"/><stop offset=".38" stop-color="#ffe066"/><stop offset=".5" stop-color="#ffe066"/><stop offset=".51" stop-color="#4ff08a"/><stop offset="1" stop-color="#4ff08a"/></linearGradient></defs><g stroke="#2c6a80" stroke-dasharray="3 4"><path d="M0 27.5H342M0 62.5H342M0 80H342"/></g><g font-size="10" font-weight="600" fill="#a9cfdc"><text x="2" y="24">130</text><text x="2" y="59">110</text><text x="2" y="77">100</text><text x="6" y="164">00:00</text><text x="290" y="164">${f(T)}</text></g><polyline points="${r.map(x=>X(x.t).toFixed(1)+','+Y(x.b).toFixed(1)).join(' ')}" fill="none" stroke="url(#gl)" stroke-width="3" stroke-linejoin="round"/>${s.ev.filter(e=>e.b).map(e=>`<circle cx="${X(e.t).toFixed(1)}" cy="${Y(e.b).toFixed(1)}" r="5" fill="#ff5a5f" stroke="#fff" stroke-width="1.5"/>`).join('')}</svg>`;
+ const t=tiempos(r);$('#dt').innerHTML=`<div class="bar" style="height:14px">${bar(t)}</div><div class="row m" style="margin-top:10px;font-size:13px">${t.map((v,i)=>`<span style="color:${M[i].c}">${M[i].n} ${Math.round(v/60)} min</span>`).join('')}</div>`;
+ $('#de').innerHTML=s.ev.length?s.ev.map(e=>`<div class="card" style="margin-bottom:10px;border-color:#ff9a3c"><div class="sb">${f(e.t)}${e.b?' · '+e.b+' BPM':''}</div><b>${esc(e.txt)}</b></div>`).join(''):'<p class="m" style="margin:0">Sin puntos críticos.</p>';
+ $('#dl').textContent=`El pulso máximo fue ${mx} BPM a los ${f(tm)}. ${s.ev.length?'Hubo '+s.ev.length+' punto(s) crítico(s). ':''}La sesión terminó en estado ${M[r[r.length-1].c].n}.`;
+ const n=s.enc;$('#den').innerHTML=n?`<h2>Encuesta del paciente</h2><div class="card">${[['Sintió',n.s],['Momento difícil',n.m],['Pensó',n.pen],['Quiso',n.h.join(', ')],['Quería detener',n.d.join(', ')],['Vibración / Sonido / Relajación',`${n.vi} / ${n.so} / ${n.re}`]].map(a=>`<div class="hr"><span class="sb">${a[0]}</span><span style="text-align:right">${esc(a[1]||'—')}</span></div>`).join('')}</div>`:''};
+
+const chips=(g,a,mu)=>`<div class="row">${a.map(x=>`<button class="chip" data-g="${g}" data-mu="${mu?1:0}" aria-pressed="false" onclick="tg(this)">${esc(x)}</button>`).join('')}</div>`;
+const nums=(g,a,b)=>`<div class="row" style="flex-wrap:nowrap">${[1,2,3,4,5].map(n=>`<button class="num" data-g="${g}" data-mu="0" aria-pressed="false" onclick="tg(this)">${n}</button>`).join('')}</div><div class="row sp m" style="font-size:12px;margin-top:6px"><span>${a}</span><span>${b}</span></div>`;
+function tg(b){const on=!b.classList.contains('on');if(b.dataset.mu!=='1')$$(`#ef [data-g="${b.dataset.g}"]`).forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+R.enc=()=>{$('#ef').innerHTML=`<span class="q">¿Cómo te sentiste durante la sesión?</span>${chips('s',['Tranquilo','Atento','Inquieto','Agitado'])}
+<span class="q">¿En qué momento fue más difícil?</span>${chips('m',[...cur.ev.filter(e=>e.k!=='nota').map(e=>f(e.t)+' · '+e.txt.slice(0,26)),'Ninguno'])}
+<label for="pen">¿Qué pensaste en ese momento?</label><textarea id="pen" placeholder="Escribe lo que pensabas…"></textarea>
+<span class="q">¿Qué quisiste hacer?</span>${chips('h',['Moverme','Quitarme el dispositivo','Hablar','Cerrar los ojos','Nada'],1)}
+<span class="q">¿Cómo querías detenerlo?</span>${chips('d',['Pedir una pausa','Apagar el dispositivo','Bajar la vibración','Bajar el sonido','No quería detenerlo'],1)}
+<span class="q">¿Qué tan cómoda fue la vibración?</span>${nums('vi','Incómoda','Muy cómoda')}
+<span class="q">¿Qué tan cómodo fue el sonido?</span>${nums('so','Incómodo','Muy cómodo')}
+<span class="q">¿Qué tan relajado te sentiste al terminar?</span>${nums('re','Nada','Muy relajado')}`;
+ const n=cur.enc;if(n){$('#pen').value=n.pen}};
+function guardarEnc(){const g=k=>$$(`#ef [data-g="${k}"].on`).map(b=>b.textContent);
+ cur.enc={s:g('s')[0],m:g('m')[0],pen:$('#pen').value.trim(),h:g('h'),d:g('d'),vi:g('vi')[0],so:g('so')[0],re:g('re')[0]};
+ if(!H.includes(cur)){const i=H.findIndex(x=>x.id===cur.id);if(i>=0)H[i]=cur;else H.push(cur)}save();go('diag')}
+
+function hist(c){cont=c;go('hist')}
+R.hist=()=>{$('#ht').textContent=cont?'Continuar tratamiento':'Historial';$('#h1').textContent=cont?'Elige al paciente':'Historial de pacientes';
+ $('#hl').innerHTML=H.length?[...H].reverse().map(s=>{const mx=s.rec.length?Math.max(...s.rec.map(x=>x.b)):'—';return `<div class="card" style="margin-bottom:10px"><b>${esc(s.pac)}</b><div class="sb">${esc(s.fecha)} · ${s.dur} min · máx ${mx} BPM${s.enc?' · con encuesta':''}</div><div class="row" style="margin-top:8px"><button class="sm" onclick="ver(${s.id})">Ver diagnóstico</button><button class="sm" onclick="seguir(${s.id})">Continuar</button></div></div>`}).join(''):'<p class="m">Aún no hay sesiones guardadas.</p>'};
+function ver(id){cur=H.find(s=>s.id===id);go('diag')}
+function seguir(id){const s=H.find(x=>x.id===id);$('#pac').value=s.pac;$('#esp').value=s.esp;dur=s.dur;go('datos')}
+function csv(){const s=cur,rows=['segundos,bpm,estado',...s.rec.map(x=>`${x.t},${x.b},${E[x.c]}`),'','segundos,bpm,evento',...s.ev.map(e=>`${e.t},${e.b},"${e.txt.replace(/"/g,'""')}"`)];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv'}));a.download=`jellycalm-${s.pac.replace(/\W+/g,'_')}-${s.id}.csv`;a.click()}
+R.home();
 </script></body></html>
